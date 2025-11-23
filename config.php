@@ -1,6 +1,6 @@
 <?php
 // Config untuk Azure MySQL
-$host = "mahasiswadb.mysql.database.azure.com"; 
+$host = "mahasiswa-db.mysql.database.azure.com"; 
 $username = "mahasiswa_db";
 $password = "Sayajoe26";
 $database = "mahasiswa_db";
