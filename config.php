@@ -1,11 +1,22 @@
 <?php
-$host = 'mysqlmahasiswa.mysql.database.azure.com'; // ganti dengan server kamu
-$user = 'azureuser';               // ganti dengan username kamu
-$pass = 'Sayajoe26';                          // ganti password
-$db   = 'mahasiswa_db';
+// Config untuk Azure MySQL
+$host = "mahasiswadb.mysql.database.azure.com"; 
+$username = "mahasiswa_db";
+$password = "Sayajoe26";
+$database = "mahasiswa_db";
 
-$conn = new mysqli($host, $user, $pass, $db);
+// SSL connection untuk Azure
+$conn = mysqli_init();
 
-if ($conn->connect_error) {
-    die('Koneksi gagal: ' . $conn->connect_error);
+if (!$conn) {
+    die("mysqli_init failed");
 }
+
+mysqli_ssl_set($conn, NULL, NULL, NULL, NULL, NULL);
+
+if (!mysqli_real_connect($conn, $host, $username, $password, $database, 3306, NULL, MYSQLI_CLIENT_SSL)) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+mysqli_set_charset($conn, "utf8mb4");
+?>
